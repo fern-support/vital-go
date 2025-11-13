@@ -31,6 +31,7 @@ type CreateLabTestRequest struct {
 
 type CreateOrderRequestCompatible struct {
 	IdempotencyKey   *string                       `json:"-" url:"-"`
+	IdempotencyError interface{}                   `json:"-" url:"-"`
 	UserId           string                        `json:"user_id" url:"-"`
 	LabTestId        *string                       `json:"lab_test_id,omitempty" url:"-"`
 	OrderSet         *OrderSetRequest              `json:"order_set,omitempty" url:"-"`
@@ -227,6 +228,18 @@ type LabTestsGetPscInfoRequest struct {
 	Radius *AllowedRadius `json:"-" url:"radius,omitempty"`
 	// Filter for only locations with certain capabilities
 	Capabilities []*LabLocationCapability `json:"-" url:"capabilities,omitempty"`
+}
+
+type LabTestsGetByIdRequest struct {
+}
+
+type LabTestsGetMarkersByLabAndProviderIdRequest struct {
+}
+
+type ValidateIcdCodesBody struct {
+}
+
+type ValidateIcdCodesResponse struct {
 }
 
 type ImportOrderBody struct {
